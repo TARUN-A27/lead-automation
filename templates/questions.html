@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Qualification | AI Assistant</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.05) 0, transparent 50%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .chat-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            width: 100%;
+            max-width: 550px;
+            height: 85vh;
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 30px 60px -12px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .chat-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        .chat-body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .msg {
+            max-width: 85%;
+            padding: 14px 20px;
+            margin-bottom: 16px;
+            font-size: 15px;
+            line-height: 1.5;
+            animation: messageSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .system {
+            background: white;
+            color: #334155;
+            align-self: flex-start;
+            border-radius: 4px 20px 20px 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f1f5f9;
+        }
+
+        .user {
+            background: #0f172a;
+            color: white;
+            align-self: flex-end;
+            border-radius: 20px 20px 4px 20px;
+            font-weight: 500;
+        }
+
+        .chat-input-container {
+            padding: 24px 32px 32px;
+            background: linear-gradient(to top, white, transparent);
+        }
+
+        .input-wrapper {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            padding: 8px 8px 8px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        textarea {
+            resize: none;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            color: #1e293b;
+            flex: 1;
+            padding: 12px 0;
+            max-height: 100px;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: #cbd5e1;
+            border-radius: 50%;
+            animation: dotPulse 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dotPulse {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #6366f1, #06b6d4);
+            transition: width 0.5s ease;
+            border-radius: 3px 3px 0 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-card">
+        <div id="progress" class="progress-bar" style="width: 10%"></div>
+
+        <div class="chat-header">
+            <div>
+                <h2 class="text-sm font-bold text-slate-800 tracking-tight">AI Sales Assistant</h2>
+                <p class="text-[10px] text-emerald-500 font-bold uppercase tracking-widest">Active • Qualification Mode
+                </p>
+            </div>
+            <div
+                class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center text-white font-bold text-xs">
+                AI</div>
+        </div>
+
+        <div id="chatBody" class="chat-body flex flex-col">
+        </div>
+
+        <div id="typingIndicator" class="px-8 py-4 flex gap-1 hidden">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+        </div>
+
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <textarea id="leadText" rows="1" placeholder="Type your answer..."
+                    onkeydown="if(event.keyCode===13 && !event.shiftKey){event.preventDefault(); sendMessage();}"></textarea>
+                <button onclick="sendMessage()"
+                    class="w-12 h-12 bg-slate-900 text-white rounded-2xl flex items-center justify-center hover:bg-indigo-600 transition-all active:scale-95 shadow-lg shadow-indigo-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                            d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+            <p class="text-center text-[10px] text-slate-400 mt-4 font-medium uppercase tracking-widest">Powered by
+                LeadQual AI Engine</p>
+        </div>
+    </div>
+
+    <script>
+        const chatBody = document.getElementById("chatBody");
+        const textarea = document.getElementById("leadText");
+        const typingIndicator = document.getElementById("typingIndicator");
+        const progressBar = document.getElementById("progress");
+
+        const steps = [
+            {
+                key: "business_sector",
+                type: "text",
+                question: "What industry is your business in? (e.g. IT, E-commerce, Manufacturing)"
+            },
+            {
+                key: "company_size",
+                type: "select",
+                question: "What is your team size?",
+                options: [
+                    "1–10",
+                    "11–50",
+                    "51–200",
+                    "200+"
+                ]
+            },
+            {
+                key: "urgency",
+                type: "text",
+                question: "How urgently do you need this service? (e.g. immediately, within 15 days)"
+            }
+        ];
+
+        let currentStep = 0;
+        let answers = {};
+        function showOptions(options) {
+            const container = document.createElement("div");
+            container.className = "flex flex-wrap gap-3 mt-2";
+
+            options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className =
+                    "px-5 py-2 bg-white border border-slate-200 rounded-full text-sm font-semibold hover:bg-indigo-600 hover:text-white transition";
+                btn.innerText = opt;
+
+                btn.onclick = () => {
+                    addMessage(opt, "user");
+                    answers[steps[currentStep].key] = opt;
+                    currentStep++;
+                    updateProgress();
+
+                    setTimeout(nextStep, 400);
+                };
+
+                container.appendChild(btn);
+            });
+
+            chatBody.appendChild(container);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function updateProgress() {
+            const percent = ((currentStep) / steps.length) * 100;
+            progressBar.style.width = `${Math.max(10, percent)}%`;
+        }
+
+        function addMessage(text, type, delay = 0) {
+            if (type === 'system') typingIndicator.classList.remove('hidden');
+
+            setTimeout(() => {
+                if (type === 'system') typingIndicator.classList.add('hidden');
+                const div = document.createElement("div");
+                div.className = `msg ${type}`;
+                div.innerText = text;
+                chatBody.appendChild(div);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, delay);
+        }
+
+        // Initialize
+        setTimeout(() => {
+            addMessage("Hi 👋 Let’s quickly qualify your request so we can prioritize your follow-up.", "system", 500);
+            setTimeout(() => {
+                addMessage(steps[0].question, "system", 500);
+            }, 1200);
+        }, 300);
+
+        function sendMessage() {
+            const step = steps[currentStep];
+
+            // If current step is select → ignore typing
+            if (step.type === "select") return;
+
+            const input = textarea.value.trim();
+            if (!input) return;
+
+            textarea.value = "";
+            addMessage(input, "user");
+
+            answers[step.key] = input;
+            currentStep++;
+            updateProgress();
+
+            nextStep();
+        }
+        function nextStep() {
+            if (currentStep < steps.length) {
+                const step = steps[currentStep];
+
+                setTimeout(() => {
+                    addMessage(step.question, "system", 600);
+
+                    if (step.type === "select") {
+                        showOptions(step.options);
+                    }
+                }, 400);
+            } else {
+                setTimeout(() => {
+                    addMessage("Perfect. Analyzing your responses with our AI engine…", "system", 800);
+                    submitData();
+                }, 500);
+            }
+        }
+        function submitData() {
+            fetch("/submit-answer", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ manual_answers: answers })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.redirect) {
+                        setTimeout(() => { window.location.href = data.redirect; }, 2000);
+                    } else {
+                        addMessage("Analysis complete. Routing you to your results...", "system", 1000);
+                    }
+                })
+                .catch(() => {
+                    addMessage("Connection sync failed. Please refresh.", "system", 1000);
+                });
+        }
+    </script>
+
+</body>
+
+</html>

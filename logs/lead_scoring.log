@@ -1,0 +1,58 @@
+2026-02-15 22:31:00,916 | INFO | lead_scoring | Login successful | lead_id=4
+2026-02-15 22:31:33,580 | INFO | lead_scoring | Starting lead score calculation
+2026-02-15 22:31:33,581 | INFO | lead_scoring | Direct normalization | field=business_sector | raw=e-commerce | normalized=E-commerce
+2026-02-15 22:31:33,581 | INFO | lead_scoring | Answer processed | field=business_sector | raw=e-commerce | normalized=E-commerce | weight=3
+2026-02-15 22:31:33,582 | INFO | lead_scoring | No normalization match | field=company_size | raw=50-80
+2026-02-15 22:31:33,582 | INFO | lead_scoring | Answer processed | field=company_size | raw=50-80 | normalized=50-80 | weight=0
+2026-02-15 22:31:33,582 | INFO | lead_scoring | No normalization match | field=urgency | raw=2 days time
+2026-02-15 22:31:33,582 | INFO | lead_scoring | Answer processed | field=urgency | raw=2 days time | normalized=2 days time | weight=0
+2026-02-15 22:31:33,583 | INFO | lead_scoring | Lead scoring completed | score=3 | status=COLD | reason=E-commerce business
+2026-02-15 22:31:33,745 | INFO | lead_scoring | Lead qualified | lead_id=4 | status=COLD | score=3
+2026-02-15 22:32:42,288 | INFO | lead_scoring | Login successful | lead_id=4
+2026-02-15 22:33:06,948 | INFO | lead_scoring | Starting lead score calculation
+2026-02-15 22:33:06,949 | INFO | lead_scoring | Direct normalization | field=business_sector | raw=manufacturing | normalized=Manufacturing
+2026-02-15 22:33:06,949 | INFO | lead_scoring | Answer processed | field=business_sector | raw=manufacturing | normalized=Manufacturing | weight=2
+2026-02-15 22:33:06,949 | INFO | lead_scoring | Direct normalization | field=company_size | raw=10-20 | normalized=11–50
+2026-02-15 22:33:06,950 | INFO | lead_scoring | Answer processed | field=company_size | raw=10-20 | normalized=11–50 | weight=2
+2026-02-15 22:33:06,950 | INFO | lead_scoring | No normalization match | field=urgency | raw=1 month
+2026-02-15 22:33:06,950 | INFO | lead_scoring | Answer processed | field=urgency | raw=1 month | normalized=1 month | weight=0
+2026-02-15 22:33:06,950 | INFO | lead_scoring | Lead scoring completed | score=4 | status=COLD | reason=Manufacturing business, 11–50 employees
+2026-02-15 22:33:07,117 | INFO | lead_scoring | Lead qualified | lead_id=4 | status=COLD | score=4
+2026-02-15 22:36:36,869 | INFO | lead_scoring | Login successful | lead_id=4
+2026-02-15 22:37:01,906 | INFO | lead_scoring | Starting lead score calculation
+2026-02-15 22:37:01,907 | INFO | lead_scoring | Direct normalization | field=business_sector | raw=e-commerce | normalized=E-commerce
+2026-02-15 22:37:01,907 | INFO | lead_scoring | Answer processed | field=business_sector | raw=e-commerce | normalized=E-commerce | weight=3
+2026-02-15 22:37:01,907 | INFO | lead_scoring | Direct normalization | field=company_size | raw=10-20 | normalized=11–50
+2026-02-15 22:37:01,908 | INFO | lead_scoring | Answer processed | field=company_size | raw=10-20 | normalized=11–50 | weight=2
+2026-02-15 22:37:01,908 | INFO | lead_scoring | No normalization match | field=urgency | raw=20 days
+2026-02-15 22:37:01,908 | INFO | lead_scoring | Answer processed | field=urgency | raw=20 days | normalized=20 days | weight=0
+2026-02-15 22:37:01,909 | INFO | lead_scoring | Lead scoring completed | score=5 | status=WARM | reason=E-commerce business, 11–50 employees
+2026-02-15 22:37:02,100 | INFO | lead_scoring | Lead qualified | lead_id=4 | status=WARM | score=5
+2026-02-15 22:42:10,952 | INFO | lead_scoring | Login successful | lead_id=4
+2026-02-15 22:42:28,713 | INFO | lead_scoring | Starting lead score calculation
+2026-02-15 22:42:28,714 | INFO | lead_scoring | Answer processed | field=business_sector | raw=it | scoring=IT | weight=3
+2026-02-15 22:42:28,714 | INFO | lead_scoring | Answer processed | field=company_size | raw=20-30 | scoring=20-30 | weight=0
+2026-02-15 22:42:28,715 | INFO | lead_scoring | Answer processed | field=urgency | raw=1 month | scoring=Within 1 month | weight=3
+2026-02-15 22:42:28,715 | INFO | lead_scoring | Lead scoring completed | score=6 | status=WARM | reason=IT business, near-term requirement
+2026-02-15 22:42:28,905 | INFO | lead_scoring | Lead qualified | lead_id=4 | status=WARM | score=6
+2026-02-15 22:44:50,091 | INFO | lead_scoring | Login successful | lead_id=4
+2026-02-15 22:45:10,241 | INFO | lead_scoring | Starting lead score calculation
+2026-02-15 22:45:10,241 | INFO | lead_scoring | Answer processed | field=business_sector | raw=it | scoring=IT | weight=3
+2026-02-15 22:45:10,241 | INFO | lead_scoring | Answer processed | field=company_size | raw=20-30 | scoring=20-30 | weight=0
+2026-02-15 22:45:10,242 | INFO | lead_scoring | Answer processed | field=urgency | raw=1 month | scoring=Within 1 month | weight=3
+2026-02-15 22:45:10,242 | INFO | lead_scoring | Lead scoring completed | score=6 | status=WARM | reason=IT business, near-term requirement
+2026-02-15 22:45:10,343 | INFO | lead_scoring | Lead qualified | lead_id=4 | status=WARM | score=6
+2026-02-15 22:45:24,725 | INFO | lead_scoring | Login successful | lead_id=4
+2026-02-15 22:45:36,586 | INFO | lead_scoring | Starting lead score calculation
+2026-02-15 22:45:36,586 | INFO | lead_scoring | Answer processed | field=business_sector | raw=it | scoring=IT | weight=3
+2026-02-15 22:45:36,586 | INFO | lead_scoring | Answer processed | field=company_size | raw=10-20 | scoring=11–50 | weight=2
+2026-02-15 22:45:36,587 | INFO | lead_scoring | Answer processed | field=urgency | raw=1 month | scoring=Within 1 month | weight=3
+2026-02-15 22:45:36,587 | INFO | lead_scoring | Lead scoring completed | score=8 | status=HOT | reason=IT business, 11–50 employees, near-term requirement
+2026-02-15 22:45:36,757 | INFO | lead_scoring | Lead qualified | lead_id=4 | status=HOT | score=8
+2026-02-15 22:49:30,066 | INFO | lead_scoring | Login successful | lead_id=4
+2026-02-15 22:49:48,705 | INFO | lead_scoring | Starting lead score calculation
+2026-02-15 22:49:48,705 | INFO | lead_scoring | Answer processed | field=business_sector | raw=it | scoring=IT | weight=3
+2026-02-15 22:49:48,706 | INFO | lead_scoring | Answer processed | field=company_size | raw=51–200 | scoring=51–200 | weight=3
+2026-02-15 22:49:48,706 | INFO | lead_scoring | Answer processed | field=urgency | raw=1 month | scoring=Within 1 month | weight=3
+2026-02-15 22:49:48,706 | INFO | lead_scoring | Lead scoring completed | score=9 | status=HOT | reason=IT business, 51–200 employees, near-term requirement
+2026-02-15 22:49:48,860 | INFO | lead_scoring | Lead qualified | lead_id=4 | status=HOT | score=9

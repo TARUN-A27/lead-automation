@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qualification Complete | Sales AI</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.03) 0, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.03) 0, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .enterprise-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.03);
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .data-dot {
+            height: 8px;
+            width: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+    </style>
+</head>
+
+<body class="p-4">
+
+    <div class="w-full max-w-2xl enterprise-card rounded-[2.5rem] overflow-hidden">
+
+        <!-- Header -->
+        <div class="px-10 py-5 border-b border-slate-50 flex justify-between items-center bg-slate-50/50">
+            <div class="flex items-center">
+                <span class="data-dot"></span>
+                <span class="text-[10px] mono font-bold uppercase tracking-widest text-slate-400">
+                    Request Successfully Processed
+                </span>
+            </div>
+            <div class="text-[10px] mono text-slate-400 font-bold">
+                SESSION_ID:
+                <span class="text-slate-600">QX-{{ range(1000, 9999) | random }}</span>
+            </div>
+        </div>
+
+        <!-- Title -->
+        <div class="px-10 pt-12 pb-8 text-center">
+            <h1 class="text-3xl font-bold text-slate-900 mb-3 tracking-tight">
+                Qualification Complete
+            </h1>
+            <p class="text-slate-500 text-sm max-w-sm mx-auto leading-relaxed">
+                Thank you for sharing your requirements. Our team will review your details and contact you shortly via
+                email with next steps.
+            </p>
+        </div>
+
+        <!-- Summary -->
+        <div class="px-12 mb-10">
+            <div class="grid grid-cols-2 gap-x-12 gap-y-8">
+                {% for a in answers %}
+                <div class="group">
+                    <p class="text-[10px] uppercase font-bold tracking-widest text-slate-400 mb-1">
+                        {{ a.question_key.replace('_',' ') }}
+                    </p>
+                    <p class="text-sm font-semibold text-slate-800">
+                        {{ a.answer }}
+                    </p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="px-10 pb-12">
+            <button onclick="window.location.href='/logout'"
+                class="w-full bg-slate-900 text-white font-bold py-5 rounded-2xl hover:bg-black transition-all active:scale-[0.98] flex items-center justify-center gap-3">
+                <span>Finish & Close Session</span>
+                <svg class="w-5 h-5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7" />
+                </svg>
+            </button>
+
+            <p class="text-center mt-6 text-[10px] font-bold text-slate-300 uppercase tracking-widest">
+                Secure & Confidential Lead Processing
+            </p>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
